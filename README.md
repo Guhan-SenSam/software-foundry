@@ -15,6 +15,7 @@ Two ideas shape it:
 - [Orca](https://github.com/stablyai/orca) for starting and watching agents. Outside Orca, record your launcher's commands in the project's `foundry.config.md`.
 - An issue tracker the agents can write to, and a Git remote.
 - Python 3 for the debate board script.
+- Tailscale, so pages the run produces can be opened from your other devices. Without it the skill falls back to local files.
 
 ## Install
 
@@ -30,9 +31,10 @@ Then ask your agent for a software foundry build.
 
 ```
 SKILL.md        entry point: roster, phases, rules
-references/     one file per phase, plus dispatch.md and conventions.md
+references/     one file per phase, plus dispatch.md, conventions.md and serving.md
 templates/      debate prompt and personas, master, worker and review briefs, project config
 scripts/        debate_board.py: records the debate and renders the debate board
+                serve_pages.sh: serves the run's pages on your tailnet
 examples/       a sample debate record and board
 ```
 

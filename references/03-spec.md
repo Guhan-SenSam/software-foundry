@@ -35,7 +35,9 @@ One file at the repository root, no provider-specific files. It holds what every
 
 ## Diagrams
 
-Module dependencies, the main data flow and the main user flow, as a standalone local HTML page opened in the user's IDE.
+Module dependencies, the main data flow and the main user flow, as a standalone HTML page under `docs/workflow/`, served to the user at its tailnet URL (`serving.md`).
+
+If the product is a website or has a web front end, `AGENTS.md` also gives the one command that starts its dev server on the tailnet address, so the user and every agent reach the same URL.
 
 ## Plan outline
 

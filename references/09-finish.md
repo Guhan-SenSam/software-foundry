@@ -18,3 +18,5 @@ Do these in order. Function comes before polish.
    - how the run went: per phase, counts from the Orca run, the ledger and `docs/workflow/reviews/` (tickets, send-backs, findings by grade, fix rounds, wall time, stalls).
 
 Keep the last section factual: counts and times, no judgement.
+
+When the report is delivered, stop the page server (`scripts/serve_pages.sh stop`) and any dev server you started, and say so.

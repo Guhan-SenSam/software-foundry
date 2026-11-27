@@ -21,7 +21,7 @@ Its gate is stricter than later threads:
 2. Run evidence at every size and configuration the spec names.
 3. The function checklist passes **on the target**, run by an agent in the window the user allowed, or by the user.
 4. Cross-provider review (phase 8), including the evidence.
-5. **The user's five-minute check.** Give the user a short list: what to open, what to tap, what they should see. Ask what is wrong. Fix what they find before the fan-out.
+5. **The user's five-minute check.** Give the user a short list: what to open, what to tap, what they should see. For a website, what to open is a tailnet URL (`serving.md`). Ask what is wrong. Fix what they find before the fan-out.
 
 A fix made after the check goes through cross-provider review like any change to shared code. Then rerun, on the target, the function checklist items the fix touches. Tell the user what changed and where to look; do not ask for a second check unless they want one. Build threads are released only after that rerun passes.
 

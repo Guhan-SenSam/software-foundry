@@ -62,7 +62,7 @@ If the user overrides your hold, the replacement goes to the whole panel for one
 
 ## Record for the user
 
-Before the first turn, start the debate board: `scripts/debate_board.py init --project ... --run <id>`, then open `docs/workflow/debate-board.html` in an Orca browser tab (`orca tab create --url file://<path>`) and tell the user it is there. The page reloads itself.
+Before the first turn, start the debate board: `scripts/debate_board.py init --project ... --run <id>`, then give the user its tailnet URL, `<pages URL>/debate-board.html` (`serving.md`). The page reloads itself.
 
 The board has a picker of every point, grouped by persona, and draws the selected point as a flow: the claim, your reply, each other persona's answer, and the outcome.
 

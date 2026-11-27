@@ -20,7 +20,7 @@ Anything where being wrong changes the architecture or the look:
 
 ## Visual round (UI work only)
 
-After the technical spikes, produce three to six concrete options built with the constraints the spike found, at real size, as a local page the user opens in their IDE. The user picks one, or asks once for a revision or a combination. A revised option is built the same way as the originals, at real size and under the spike's constraints, before it can be chosen; there is one revise round. Record the choice as a `D` decision and the chosen option as the design contract.
+After the technical spikes, produce three to six concrete options built with the constraints the spike found, at real size, as a page under `docs/workflow/` that the user opens at its tailnet URL (`serving.md`). The user picks one, or asks once for a revision or a combination. A revised option is built the same way as the originals, at real size and under the spike's constraints, before it can be chosen; there is one revise round. Record the choice as a `D` decision and the chosen option as the design contract.
 
 Use the design skill recorded in the config for this round. If none is installed, suggest the user install `impeccable`, and carry on without one if they decline.
 

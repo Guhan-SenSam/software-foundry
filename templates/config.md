@@ -58,6 +58,12 @@ One block per target.
 - Git author: <user.name and user.email, as configured>
 - Attribution settings turned off, per provider:
 
+## Page serving
+
+- Pages URL (tailnet): <http://machine.tailnet.ts.net:8765/>
+- Product dev server command and URL, if the product is a website:
+- HTTPS through `tailscale serve`: <enabled | not enabled | not needed>
+
 ## Design skill
 
 Name, or none.
