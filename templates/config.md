@@ -52,6 +52,11 @@ One block per target.
 - Workers that may run at once on this machine:
 - Shared build cache: <setting and location>
 
+## Commits
+
+- Git author: <user.name and user.email, as configured>
+- Attribution settings turned off, per provider:
+
 ## Design skill
 
 Name, or none.

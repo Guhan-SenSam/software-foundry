@@ -38,7 +38,8 @@ A thread is not ready for review until all of these hold:
 - build, tests and lint pass;
 - run evidence exists for every feature, captured from the running product at every size and configuration the spec names, and the master has looked at each capture;
 - the function checklist for each feature has a result per item, with where it was run;
-- nothing outside the thread's folders changed.
+- nothing outside the thread's folders changed;
+- commits and comments follow `conventions.md`, and the authorship check passes.
 
 ## Shared code is frozen
 

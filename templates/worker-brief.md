@@ -39,6 +39,12 @@ Your own worktree, on branch `thread/<thread>/<key>`. Other workers are building
 
 Open each capture and compare it with the spec before reporting. Say in your report that you did.
 
+## Commits and comments
+
+- Message: `<type>(<scope>): <summary>`, 72 characters or fewer, imperative. No body unless the reason is not obvious, then three lines at most. Footer: `Refs: <ticket key>`.
+- Commit as the repository's configured user. Do not set an author, and add no co-author trailer, tool name or "generated with" line.
+- Comments: only for a non-obvious reason, one line where possible, never restating the code or describing your change.
+
 ## Report
 
 Write `.work/<thread>/<key>-report.md`: what you built, commit ids, test output summary, evidence paths, anything you were unsure of.

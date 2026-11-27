@@ -12,7 +12,7 @@ Read first
 The three passes
 Pass 1, spec compliance. Is every acceptance criterion met by code you can point to? Does the feature match its spec? Did the work stay inside its files?
 
-Pass 2, quality. Correctness bugs; lifecycle and concurrency errors; violations of the always-on rules; weak or missing tests; needless code.
+Pass 2, quality. Correctness bugs; lifecycle and concurrency errors; violations of the always-on rules; weak or missing tests; needless code; comments that are long, restate the code or narrate the change; commit messages that are not conventional or carry long bodies; any commit not authored by the user or carrying agent attribution (Important).
 
 Pass 3, run evidence. Judge every capture against the spec and the design laws, at every size: clipping, truncation, misalignment, anything that does not fill or fit its space, anything that would not read at a glance. Name the file. For each function checklist item: is there a real result, and where was it run? Evidence missing for a core function is an Important finding.
 

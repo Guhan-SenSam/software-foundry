@@ -40,6 +40,7 @@ Your tickets are in the tracker under <thread issue>; <local ticket file> has th
 3. The function checklist for every feature has a result per item, with where it was run.
 4. You have gone through the three passes in the review brief as if you were the reviewer, and fixed what you found.
 5. Rebased on the current main branch.
+6. Commits follow `AGENTS.md`: conventional messages with short or no bodies, and every commit authored by the user with no agent attribution. Check with `git log origin/<main>..HEAD --format='%an <%ae> | %cn <%ce>%n%b' | sort -u` and rewrite any commit that fails before you push. The pull request title follows the same format and its description names no agent or tool.
 
 ## Final report
 

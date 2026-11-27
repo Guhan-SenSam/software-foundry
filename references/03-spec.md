@@ -31,7 +31,7 @@ The testing section defines, for each kind of feature:
 
 ## `AGENTS.md`
 
-One file at the repository root, no provider-specific files. It holds what every agent needs every time: what the project is, what to read first, layout, commands, the always-on rules, and one paragraph each for worker, thread master and reviewer. Keep feature detail out of it.
+One file at the repository root, no provider-specific files. It holds what every agent needs every time: what the project is, what to read first, layout, commands, the always-on rules, and one paragraph each for worker, thread master and reviewer. Keep feature detail out of it. Include the commit, authorship and comment rules from `conventions.md` in full.
 
 ## Diagrams
 

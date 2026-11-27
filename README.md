@@ -30,7 +30,7 @@ Then ask your agent for a software foundry build.
 
 ```
 SKILL.md        entry point: roster, phases, rules
-references/     one file per phase, plus dispatch.md
+references/     one file per phase, plus dispatch.md and conventions.md
 templates/      debate prompt and personas, master, worker and review briefs, project config
 scripts/        debate_board.py: records the debate and renders the debate board
 examples/       a sample debate record and board

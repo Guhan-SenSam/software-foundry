@@ -72,9 +72,10 @@ Ask with the harness's multiple-choice tool. Put your recommended option first a
 7. **Reviewers get facts, not opinions.** Never pass a reviewer the author's view of the work, and never tell a reviewer what to ignore.
 8. **Report faithfully.** Counts come from a command's output, not from memory. A skipped step is reported as skipped.
 9. **Diagrams and review pages are local files** the user can open in their IDE.
+10. **Commits are the user's, and plain.** Conventional Commit messages with little or no body, authored only by the user with no agent attribution, and code comments kept short and rare. `references/conventions.md` has the rules; every brief carries them.
 
 ## Files in this skill
 
-- `references/` one file per phase, plus `dispatch.md`
+- `references/` one file per phase, plus `dispatch.md` and `conventions.md`
 - `templates/` debate system prompt, debate personas, master brief, worker brief, review brief, config
 - `scripts/debate_board.py` the debate record and the debate board; `examples/` a sample of both
