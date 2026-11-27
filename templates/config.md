@@ -49,7 +49,8 @@ One block per target.
 - Sizes and configurations every feature is captured at:
 - Capture command:
 - Lock wrapper for shared resources:
-- Workers that may run at once on this machine:
+- Workers that may be working at once on this machine (W):
+- Capture jobs at once (number of stand-ins):
 - Shared build cache: <setting and location>
 
 ## Commits

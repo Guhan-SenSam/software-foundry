@@ -23,10 +23,14 @@ Its gate is stricter than later threads:
 4. Cross-provider review (phase 8), including the evidence.
 5. **The user's five-minute check.** Give the user a short list: what to open, what to tap, what they should see. Ask what is wrong. Fix what they find before the fan-out.
 
-If the target is not available, say so plainly, name each item that is therefore unproven, and carry those items as open `A` assumptions into the report. Do not present stand-in results as proof.
+A fix made after the check goes through cross-provider review like any change to shared code. Then rerun, on the target, the function checklist items the fix touches. Tell the user what changed and where to look; do not ask for a second check unless they want one. Build threads are released only after that rerun passes.
+
+If the target is not available, say so plainly and name each item that is therefore unproven. Those items stay open `A` assumptions, and every ticket that depends on one stays blocked in the tracker: a stand-in result copied into every feature is the failure this phase exists to prevent. Do not present stand-in results as proof.
+
+The user may waive an assumption, since the target is theirs and may stay out of reach. A waiver is per assumption, names the tickets it unblocks, is recorded as a `D` decision, and is listed in the final report as never verified on the target. Put it to the user as a gate; do not assume it.
 
 ## After the skeleton merges
 
 - Close the remaining `A` assumptions in the decision log, or change the spec where one was wrong.
 - Update the master and worker brief templates to point at the merged exemplar code as the pattern to copy.
-- Then release the build threads.
+- Then release the build threads whose tickets are not blocked by an open assumption.

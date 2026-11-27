@@ -45,18 +45,28 @@ Scale does not change how carefully the work is done. It changes two things: how
 | 4 Debate | Three debaters, up to 3 points each | Three debaters, up to 5 points each | Full panel, up to 5 points each |
 | 5 Plan | Tickets only, in one thread; no parallel-work file | Tickets and a parallel-work file | Tickets and a parallel-work file |
 | 6 Skeleton | The first ticket, proven on the target before the rest start. The existing product is the skeleton | Yes | Yes |
-| 7 Build | One thread | Two to four threads | Five or more threads, in batches |
+| 7 Build | One thread, with you as its master | Two to four threads, each with a master | Five or more threads, in batches, each with a master |
 | 8 Review | Rolling review of the one thread | Per thread | Per thread |
 | 9 Finish | Function run of the feature and of what it touches | Full | Full |
 
 The round counts are guides, not limits: go above them when the job needs it. If the job turns out larger than the scale you set, say so, raise the scale and tell the user what that adds.
+
+## The first round: targets
+
+Open the first round with the targets, together with the scale:
+
+- What are the targets (devices, browsers, environments)? There may be more than one.
+- When may agents use each one, and what must they never do on it?
+- What is the closest stand-in for each, and what does it not reproduce (real data, vendor software, real accounts)?
+
+Some targets need no stand-in. A browser on this machine is the target itself and can be tested directly; record the stand-in as "none". Write the answers into `foundry.config.md`. The gaps between each stand-in and its target become the function checklist in phase 6.
 
 ## Question rounds
 
 - Use the multiple-choice tool. Up to four questions per round, grouped by topic.
 - First option is your recommendation, marked as such, with one line on why. A free-text answer is always available.
 - What becomes a question and what you decide yourself follows the scale, as above. At every scale, ask only where the answer changes what gets built, and list what you defaulted in the decision log as orchestrator decisions.
-- Cover, in this order: the targets (from preflight) and the scale; scope and what is out; architecture and module layout; stack and versions; data sources and permissions; the main flows; testing and what counts as proof.
+- Cover, in this order: the targets and the scale; scope and what is out; architecture and module layout; stack and versions; data sources and permissions; the main flows; testing and what counts as proof.
 - Stop when a round would contain only questions you can default.
 
 ## UI questions wait for the spike

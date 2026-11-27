@@ -9,16 +9,18 @@ The tracker is the source of truth for what to do; the spec is the source of tru
 Each ticket has:
 
 - goal, in one sentence;
-- spec references (file and section) and any debate outcomes that apply;
+- spec references (file and section);
 - the files it may create or edit;
 - acceptance criteria that can be checked;
-- evidence required (tests, run evidence, function checklist items);
-- what it is blocked by;
+- evidence required (tests, run evidence, function checklist items). This field is never blank: a ticket with no run evidence says "none" and why;
+- what it is blocked by: other tickets, and any open `A` assumption about the target that it depends on;
 - worker tier: cheapest, or mid for tickets with real judgement in them (shared code, data mapping with edge cases, anything a debate point called risky).
 
 Size: one worker, one sitting. Prefer one scaffold ticket and a few feature tickets per module over one ticket per feature. Many tiny tickets cost a dispatch, a report and a check each without making the work easier.
 
-Generate tickets from a local data file with a script, and sync that file to the tracker. Pace the calls to stay under the tracker's rate limit. Set dependencies in the tracker, not only in prose.
+The tracker is the only ticket store. You may generate tickets from a data file with a script, pacing the calls to stay under the tracker's rate limit, but no agent reads that file afterwards and it is not kept in step. Set dependencies in the tracker, not only in prose: masters check them before every dispatch.
+
+Orca tasks exist per phase and per thread only. Ticket-level progress shows in Orca through each worker's own dispatch, so there is no second copy of the tickets to maintain.
 
 ## Threads
 
@@ -36,7 +38,7 @@ A thread is a set of tickets one master can own, with no file shared with anothe
 
 ## `docs/workflow/parallel-work.md`
 
-Per thread: tickets in order, branch, master model, reviewer model, the folders it owns, what it depends on, and its batch. Give each thread its reviewer from the start, since review runs alongside the build. Add a limits table: how many workers may run at once across all threads, given machine memory, the build tool, the shared stand-in and each provider's quota.
+Per thread: tickets in order, branch, master model, reviewer model, the folders it owns, what it depends on, and its batch. Give each thread its reviewer from the start, since review runs alongside the build. Add a limits table with one cap, W: how many workers may be working at once across all threads, given machine memory, the build tool and each provider's quota. Give each thread in a batch a share of W so that the shares, plus workers still working from earlier batches, never exceed it; a thread that does not fit waits (`07-build.md`). State separately how many capture jobs may run at once, which is the number of stand-ins.
 
 ## Shared build cache
 

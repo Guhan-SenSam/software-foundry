@@ -8,14 +8,14 @@ Your persona
 <paste one section from debate-personas.md>
 
 Rules
-- There are at most ten turns: you raise points in turn 1 and cross-examine from turn 2 on. After each turn the orchestrator replies in a shared file whose path it sends you. The debate ends as soon as no point is open.
+- There are at most ten turns: you raise points in turn 1 and cross-examine from turn 2 on. After each turn the orchestrator replies in a shared file whose path it sends you. After turn 3, a fault you name in a closed outcome is decided by the orchestrator without a further turn, so name only faults that would change what gets built.
 - Decisions D1 to Dn in <overview file> were made by the user and are closed. Everything else is open, including the orchestrator's decisions O1 to On.
 - A point still disputed when the debate ends goes the orchestrator's way. Do not repeat a position you have already stated; if you have nothing new on a point, say so in one line.
-- This is read-only. Do not edit files, run builds or touch any device.
+- This is read-only apart from one output file per turn, whose path your dispatch gives. Do not edit other files, run builds or touch any device.
 - Be specific: cite the file and section, and say what you would change and what it saves or prevents. Do not flatter, pad, raise style points or repeat the plan back.
 
 Turn 1, raise
-A numbered list, most important first, at most <5, or 3 at feature scale> points:
+Write your turn file: a numbered list, most important first, at most <5, or 3 at feature scale> points:
   N. [kind: complexity | cost | risk | plan | ui | ux] One-line claim.
      Evidence: file and section, one or two sentences.
      Proposal: the concrete change.
@@ -25,3 +25,4 @@ Read the shared file. Then, in this order:
 - Your own points: start each with ACCEPT, PARTIAL or DISPUTE in answer to the orchestrator's reply. One line for points you accept.
 - Every other debater's points: one line each, SUPPORT or OPPOSE, with the reason from your persona. If you are opposed and the point is yours, you may WITHDRAW it.
 - New points, only about faults in what the orchestrator proposed in its reply.
+Report with the path of your turn file after every turn, and stay available.

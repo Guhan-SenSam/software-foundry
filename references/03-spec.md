@@ -27,7 +27,7 @@ The testing section defines, for each kind of feature:
 
 - the automated tests required;
 - the run evidence required: what is captured from the running product, where (target or stand-in), and at which sizes or configurations. Always more than one size or configuration;
-- the function checklist: each thing a user does with it, and the expected result.
+- the function checklist: each thing a user does with it, and the expected result. Results are recorded per ticket in `docs/evidence/<thread>/<key>-checklist.md`, one row per item: result, where it was run, and the capture that shows it.
 
 ## `AGENTS.md`
 

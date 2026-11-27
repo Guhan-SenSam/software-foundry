@@ -1,160 +1,961 @@
 {
-  "project": "Trailhead",
-  "run": "run_example01",
-  "updated": "2026-11-27 12:41",
-  "debate": {
-    "contracts": {
-      "C1": {
-        "by": "Gemini \u00b7 neon",
-        "kind": "risk",
-        "claim": "The sync contract assumes background sync, which Safari on iOS does not offer.",
-        "proposal": "Sync on app open and on a manual pull.",
-        "parent": "",
-        "replies": [
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "accept",
-            "text": "Agreed. Sync runs on app open and on pull; background sync becomes an enhancement where the browser has it."
-          },
-          {
-            "by": "Gemini \u00b7 neon",
-            "role": "debater",
-            "stance": "accept",
-            "text": "Accepted."
-          }
-        ],
-        "verdict": "accepted",
-        "change": "Spec 03 section 4 rewritten: sync on open and on pull."
-      },
-      "C4": {
-        "by": "Gemini \u00b7 neon",
-        "kind": "plan",
-        "claim": "The new trigger has no test for a pull that starts during an upload.",
-        "proposal": "Add it to the skeleton function checklist.",
-        "parent": "C1",
-        "replies": [
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "accept",
-            "text": "Added as checklist item 7."
-          }
-        ],
-        "verdict": "accepted",
-        "change": "Skeleton checklist gains item 7: pull during upload."
-      },
-      "C2": {
-        "by": "Gemini \u00b7 neon",
-        "kind": "complexity",
-        "claim": "A CRDT for log entries is far more than a single-user log needs.",
-        "proposal": "Last write wins per field.",
-        "parent": "",
-        "replies": [
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "partial",
-            "text": "Last write wins loses an edit made offline on a second device. Proposing last write wins per field plus an undo."
-          },
-          {
-            "by": "Gemini \u00b7 neon",
-            "role": "debater",
-            "stance": "accept",
-            "text": "Per field with an undo covers the two-device case. Accepted."
-          }
-        ],
-        "verdict": "accepted",
-        "change": "CRDT library removed. Last write wins per field, with undo."
-      },
-      "C3": {
-        "by": "Gemini \u00b7 neon",
-        "kind": "cost",
-        "claim": "Three storage layers hold the same entries: memory, IndexedDB and the service worker cache.",
-        "proposal": "IndexedDB only.",
-        "parent": "",
-        "replies": [
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "partial",
-            "text": "Memory cache dropped. The service worker cache stays, for map tiles only: tiles are too large for IndexedDB quotas on iOS."
-          },
-          {
-            "by": "Gemini \u00b7 neon",
-            "role": "debater",
-            "stance": "partial",
-            "text": "Tiles only is acceptable if the spec states a size cap."
-          },
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "accept",
-            "text": "Cap set at 200 MB with oldest-region eviction."
-          }
-        ],
-        "verdict": "partial",
-        "change": "Two layers. Tile cache capped at 200 MB."
-      }
+  "project": "Software Foundry skill (test debate)",
+  "run": "example",
+  "points": {
+    "M1": {
+      "persona": "Minimalist",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "complexity",
+      "claim": "Three copies of the task graph: local ticket file, external tracker, Orca tasks.",
+      "proposal": "Drop the tracker; keep the local file and Orca tasks.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "partial",
+          "text": "The tracker stays: the user made it the source of truth for work, which I should have listed as closed (D9). The drift is real, so: tickets live only in the tracker; Orca tasks exist per phase and thread, not per ticket; the local file is generator input that no agent reads."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept: tracker only, no per-ticket Orca tasks."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: the tracker is the only place blockers are stored; thread-level Orca tasks cannot express them."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: dropping per-ticket Orca tasks hides ticket progress from the Orchestra graph."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Closing with three additions from the panel. Each worker dispatch already creates its own Orca task, so ticket progress shows without a second copy. Masters check tracker blockers before dispatching. Criteria are copied into worker briefs, which the reviewer reads."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Tracker is the only ticket store. No pre-made per-ticket Orca tasks. Master checks blockers before each dispatch. Reviewer reads criteria from the worker briefs."
     },
-    "features": {
-      "F1": {
-        "by": "Gemini \u00b7 neon",
-        "kind": "ui",
-        "claim": "The trip card does not fit at 360px: four stats at 96px plus three 12px gaps need 420px.",
-        "proposal": "Two stats per row on narrow screens.",
-        "parent": "",
-        "replies": [
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "accept",
-            "text": "The sum is right. Two per row below 400px."
-          }
-        ],
-        "verdict": "accepted",
-        "change": "Trip card: 2x2 stats below 400px."
-      },
-      "F3": {
-        "by": "Gemini \u00b7 neon",
-        "kind": "complexity",
-        "claim": "The 3D terrain view is out of scale with the rest of the product.",
-        "proposal": "Drop it from the first release.",
-        "parent": "",
-        "replies": [
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "hold",
-            "text": "The user chose it in the design session (decision D7). User decisions are closed to the debate."
-          },
-          {
-            "by": "Gemini \u00b7 neon",
-            "role": "debater",
-            "stance": "dispute",
-            "text": "Then cap it: one thread, no custom shaders."
-          },
-          {
-            "by": "Claude \u00b7 orchestrator",
-            "role": "orchestrator",
-            "stance": "hold",
-            "text": "Scope is already one thread using the map library's built-in terrain. No change needed."
-          }
-        ],
-        "verdict": "held",
-        "change": "No change. 3D terrain stays, as decided by the user."
-      }
+    "M2": {
+      "persona": "Minimalist",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "cost",
+      "claim": "A thread master is spawned even when only one thread runs (feature scale, skeleton).",
+      "proposal": "Orchestrator runs single threads itself.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "partial",
+          "text": "Accepted at feature scale: the orchestrator acts as master for the one thread. Held for the skeleton at larger scales: everything copies that code, and the orchestrator is finishing the plan while it is built."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Dispute: the plan is finished before the skeleton starts, so the orchestrator is idle then, and as the spec author it is better placed than a cold master."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE removal for the skeleton: it splits the orchestrator's attention on the code every worker copies. Fine at feature scale."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: the orchestrator would build and merge the shared code in one session; a stall there stalls every gate."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "hold",
+          "text": "My reason was wrong: the orchestrator is idle during the skeleton. I still hold, for a different reason two of you gave: the orchestrator's session must last the whole run, and mastering the thread everything copies fills it and makes one session a single point of failure. Feature scale stays accepted."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept: protecting the orchestrator's context across a multi-thread run justifies the skeleton master."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "SUPPORT the hold: context budget is one more reason to keep the master."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: the same reason applies at feature scale, which is still accepted."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "hold",
+          "text": "Feature scale differs: there the one thread is the whole run, so there is nothing later for the orchestrator's session to carry. Hold stands for the skeleton."
+        }
+      ],
+      "verdict": "partial",
+      "change": "Feature scale: the orchestrator masters the one thread. Larger scales keep a master for the skeleton."
     },
-    "plan": {
-      "P2": {
-        "by": "Gemini \u00b7 neon",
-        "kind": "plan",
-        "claim": "Threads maps and trips both edit the route model, so they are not independent.",
-        "proposal": "Move the route model into the skeleton.",
-        "parent": "",
-        "replies": [],
-        "verdict": "open"
-      }
+    "M3": {
+      "persona": "Minimalist",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "complexity",
+      "claim": "debate-outcomes.md stays binding after its changes are applied to the spec, so every agent reads two truths.",
+      "proposal": "Apply to the spec; stop citing the outcomes file.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. Outcomes are applied to the spec and plan outline, which become the only binding text. The outcomes file is kept as a change list for the user and removed from every brief."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: if reconcile leaves both the old and new sentence in the spec, nothing breaks the tie."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Closing as accepted, with the Breaker's gap covered: reconcile checks that each replaced sentence is gone from the spec before the self-check."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Fault: checking the old sentence is gone passes even when the replacement was never written."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: each outcome names the old and the new text; reconcile checks the new is present and the old is gone."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Dispute: when the new sentence contains the old one, \"old text is gone\" never passes."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. Drop the text check: each outcome names its file and section, and reconcile rereads each section against its outcome."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Outcomes applied to the spec; outcomes file leaves all briefs; reconcile rereads each changed section against its outcome."
+    },
+    "M4": {
+      "persona": "Minimalist",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "cost",
+      "claim": "The master repeats the three review passes and a script dumps a diff, though rolling review already does both.",
+      "proposal": "Remove master self-review and the review package.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. The master runs the thread gates and looks at the evidence; the three-pass self-check goes. The reviewer uses git diff in its own worktree; the package script and its two files go."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: git diff does not hand the reviewer the captures or the checklist that pass 3 judges."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Closing as accepted. Evidence is committed under docs/evidence/<thread>/ on the thread branch, so the reviewer has it; the master's final-pass message lists those paths."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Fault: a list of evidence paths lets a failing capture be left off; the reviewer needs the whole directory at the commit."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: the reviewer judges the whole evidence directory at the commit it was given, not a list."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Master self-review and review-package script removed. Final-pass message names the evidence paths."
+    },
+    "M5": {
+      "persona": "Minimalist",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "cost",
+      "claim": "Recording a debate takes one shell call per point, reply and outcome: about 90 for a standard debate.",
+      "proposal": "One batch update per turn.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. Add `apply <turn.json>` that takes a whole turn in one call and writes the same data. The single commands stay for corrections."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE as written: a parent in another persona's area is never drawn, and init refuses a second debate in the same folder."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Closing as accepted, with both bugs fixed: parents resolve across personas (already fixed for this board), and init archives an existing debate file."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Add apply <turn.json>; cross-persona parents drawn; init archives an old debate."
+    },
+    "A1": {
+      "persona": "Advocate",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "ui",
+      "claim": "Board: nested replies indent off the page, the 15 s reload resets scroll, personas are not shown, no badge for dropped or held against the panel.",
+      "proposal": "Flat reply list, persona in the name, two new verdicts, a refresh that keeps state.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed on all four. Replies become a flat list under each point, with only parent forks nested. The page keeps scroll and open sections across reloads and stops reloading when no point is open."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE the two new verdicts: they duplicate \"held\" plus its reason."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: stopping the reload freezes the board, and \"held against the panel\" is every debater's stance, not one outcome call."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "partial",
+          "text": "Flat list, persona shown, state kept across reloads: yes. The reload does not stop. One new verdict, \"withdrawn\", because a dropped point is not a hold. \"Held against the panel\" is not stored: the board derives it when a point is held and every debater's last stance is dispute."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "SUPPORT: one \"withdrawn\" verdict and a derived marker is minimal."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: the script only tallies four verdicts, so \"withdrawn\" is missing from the bar and counts."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: \"withdrawn\" joins the bar and the counts."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Flat replies, persona shown, state kept across reloads, a \"withdrawn\" verdict in the bar and counts, and a derived \"held against the panel\" marker."
+    },
+    "A2": {
+      "persona": "Advocate",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "ux",
+      "claim": "Workers are not kept open so fixes cannot be sent back; nobody generates the review files; two routes are given for findings.",
+      "proposal": "One protocol across build, review, dispatch and briefs.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. Workers stay open until their ticket merges. Findings go straight from reviewer to master, with the exact send command in both briefs; the orchestrator relay line goes. The review files go with M4."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: open workers hold slots and branches after DONE, and the master's dispatch id goes stale after a quota reassignment."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Closing as accepted with two fixes. The cap counts working workers; the master releases a worker as soon as its ticket merges. On a reassignment the orchestrator sends the reviewer the new master's id."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Workers open until merge then released. Reviewer to master direct. Reviewer told of a new master id on reassignment."
+    },
+    "A3": {
+      "persona": "Advocate",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "ux",
+      "claim": "Points held against the panel reach the user after tickets exist; the visual round has no revise path; skeleton fixes have no stated review or re-check.",
+      "proposal": "Gate after the debate when a point is held against the panel; one revise round; review and re-check skeleton fixes.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "partial",
+          "text": "Gate and revise round accepted. Skeleton fixes go through cross-provider review, as rule 4 already requires. No second user check by default: the user is told what was fixed and where to look, and can ask for one."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: a blocking gate and a revise round add waiting for edge cases."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: the gate lets the user change a hold with no debate, and a revised visual may never have run on the target."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "hold",
+          "text": "Keeping both, each narrowed. The gate fires only when a point is held against a united panel; if the user overrides the hold, the debater who raised it gives a one-line check of the change. A revised visual is rebuilt the same way as the originals before it can be chosen. B6 is accepted."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "SUPPORT: a gate that fires only on a united-panel hold costs nothing on normal runs."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: an override is checked by the raising debater alone; the other two never see the replacement."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: a user override goes to the whole panel for one line each, not only the raiser."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Dispute: the panel's one-liners have no stated effect, so an override they reject still becomes the spec."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "The override is the user's to make. The panel's lines are shown to the user, who then confirms or withdraws it."
+        }
+      ],
+      "verdict": "partial",
+      "change": "Gate after the debate only on a united-panel hold; an override is shown to the panel, then confirmed by the user. One visual revise round, rebuilt like the originals. No second user check after skeleton fixes."
+    },
+    "A4": {
+      "persona": "Advocate",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "ux",
+      "claim": "Recovery after lost context is promised but never described; target questions sit in two phases.",
+      "proposal": "Add a resuming procedure; fix the phase 0 and 1 gates.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. A \"Resuming\" section goes in dispatch.md with the read order and how to reattach or replace workers. The target-window answer moves to the phase 1 gate."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE as a bare read order: it must read the tracker, not git-ignored files, or finished tickets restart."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Closing as accepted. Read order: config, Orca run, tracker, ledger, then worktrees including each reviewer's findings file."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "\"Resuming\" section in dispatch.md with that read order; target-window answer moves to the phase 1 gate."
+    },
+    "A5": {
+      "persona": "Advocate",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "plan",
+      "claim": "\"Approve with fixes\" is undefined; workers must open captures even on non-UI tickets; checklist results have no file or format.",
+      "proposal": "Define verdicts, split evidence steps, fix a checklist path.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. Two verdicts only: APPROVE (no open Critical or Important) and REQUEST CHANGES. Evidence steps apply only where a ticket has run evidence. Checklist results go in docs/evidence/<thread>/checklist.md with item, result, where run and capture."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "partial",
+          "text": "Partial: also add a fallback line for models that cannot inspect images, and the exact report and ask commands."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "OPPOSE: one checklist file per thread is a file every parallel worker appends to; a blank evidence field would skip capture."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Closing as accepted with all additions. Fallback line for workers that cannot inspect images. Exact report and ask commands in the brief. One checklist file per ticket. \"Evidence required\" must be filled in; \"none\" needs a reason."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Two verdicts. Per-ticket checklist files. Evidence field mandatory. Image fallback and command placeholders in the worker brief."
+    },
+    "A6": {
+      "persona": "Advocate",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "plan",
+      "claim": "If tickets live only in the tracker, agents on providers without tracker access cannot read acceptance criteria.",
+      "proposal": "Copy criteria into each worker brief; give the reviewer a readable copy.",
+      "parent": "M1",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed; worker briefs already carry the criteria, and the reviewer is pointed at those briefs."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Fault: worker briefs are in a git-ignored folder of the master's worktree, which the reviewer does not have."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Same fault."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: the master sends the reviewer the absolute path of each brief with the commit range."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Review brief reads acceptance criteria from .work/<thread>/<key>-brief.md."
+    },
+    "A7": {
+      "persona": "Advocate",
+      "by": "Gemini \u00b7 gemini-4-neon",
+      "kind": "ux",
+      "claim": "A detached checkout breaks the \"pull\" the review brief still tells the reviewer to run.",
+      "proposal": "Put the exact refresh command in the review brief.",
+      "parent": "B2",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: the brief gives git checkout --detach <sha> and loses the pull line."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Exact refresh command in the review brief."
+    },
+    "B1": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "risk",
+      "claim": "Open assumptions about the target do not block the tickets that depend on them, so a stand-in result is copied into every feature.",
+      "proposal": "Block dependent tickets while an assumption is open; phase 9 lists them as unrun.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed, with one addition: the user may release a blocked thread, recorded as a decision, since the target is theirs and may stay unavailable. Without that the tickets stay blocked."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "partial",
+          "text": "Partial: a waiver must be per assumption, name the tickets it unblocks, and appear in the final report as never verified."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed in full."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Open target assumptions block dependent tickets. Waivers are per assumption, name the tickets, and are listed in the final report as never verified on the target."
+    },
+    "B2": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "risk",
+      "claim": "The reviewer cannot check out the branch the master is on, a child branch never advances, and the final rebase destroys reviewed commits.",
+      "proposal": "Reviewer on its own review branch reset after each merge; merge main in, do not rebase.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "partial",
+          "text": "The fault is real. Merge, not rebase, while anyone is open: accepted. For the reviewer I propose a detached checkout of the thread branch tip in its own worktree, refreshed after each merge, which needs no extra branch."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "partial",
+          "text": "Partial: the reviewer checks out the commit the master sends, in its own worktree; delete the pull line; trivial fixes need a legal place to land."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed in full. Trivial fixes are made on the thread branch after the ticket merges."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Fault: a trivial fix lands after the commit the reviewer checked out, and later tickets copy it unreviewed."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: the master sends the reviewer every commit range that lands on the thread branch, its own fixes included."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Reviewer checks out the commit the master sends, detached, in its own worktree. Merge main in; no rebase while anyone is open."
+    },
+    "B3": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "plan",
+      "claim": "Preflight probes providers under a run that step 7 has not created yet, and its gate needs an answer it defers to phase 1.",
+      "proposal": "Create the run first; move the target answer to the phase 1 gate.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. The run is created first; the phase 0 gate becomes two working providers, a usable tracker and a usable remote."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Run created first. Phase 0 gate: two working providers, a usable tracker, a usable remote."
+    },
+    "B4": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "plan",
+      "claim": "Every master is given the run-wide worker cap, so a batch of five threads starts five times the limit.",
+      "proposal": "Global cap and a per-thread share, enforced at launch.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "partial",
+          "text": "Per-thread cap accepted: the orchestrator puts each thread's share in its dispatch. No enforcing launch wrapper: there is no launch script to put it in, and the Minimalist would be right to oppose one."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "partial",
+          "text": "Partial: shares plus workers already live must sum to at most the cap; threads beyond it wait."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed in full. The thread start script counts live workers."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Fault: nothing reruns the start check when a worker exits, so a waiting thread never starts."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed: the orchestrator rechecks waiting threads every time a thread finishes or a master reports."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Dispute: a slot frees when a worker exits, but the orchestrator only hears from masters."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "hold",
+          "text": "Shares are per thread. A worker exit frees a slot inside its own thread, which that master refills. A thread's whole share frees when the thread finishes, which the orchestrator does hear."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Per-thread shares that, with live workers, never exceed the cap. Waiting threads start when a thread finishes."
+    },
+    "B5": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "risk",
+      "claim": "The 15-minute watchdog fires before the spike's 20-minute budget and would replace debaters who write only at the end of a turn.",
+      "proposal": "Per-role stall rules; lock waits count as long runs.",
+      "parent": "",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. Spikes follow their own 20-minute rule. A debater is stalled only when its turn file is missing 15 minutes after the others are in, and is messaged in the same session. Waiting on a shared lock is left alone."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "partial",
+          "text": "Partial: a panel that is all silent is never noticed, and nobody enforces the spike's 20 minutes. The orchestrator must time both."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed in full."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Per-role stall rules. Orchestrator messages a debater with no file 45 minutes after dispatch and enforces the spike's 20 minutes."
+    },
+    "B6": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "risk",
+      "claim": "A skeleton fix is reviewed as a diff, then threads start, without rerunning the target checklist.",
+      "proposal": "Rerun the touched checklist items on the target before any thread starts.",
+      "parent": "A3",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. The touched checklist items are rerun on the target before any build thread starts. The user is told, not asked."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Skeleton fixes: cross-provider review, then rerun affected target checklist items, then release."
+    },
+    "B7": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "plan",
+      "claim": "Blockers live in the tracker, but the run that decides what to start has no task per ticket.",
+      "proposal": "Whatever starts a ticket or thread reads its tracker blocker first.",
+      "parent": "M1",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed, placed where the dispatch happens: masters for tickets, the orchestrator for threads."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Blocker check before every ticket and thread dispatch."
+    },
+    "B8": {
+      "persona": "Breaker",
+      "by": "Grok \u00b7 grok-4.7",
+      "kind": "risk",
+      "claim": "The findings file that holds the fix loop's state is unnamed, git-ignored and about to be deleted with the review package.",
+      "proposal": "Name it as kept; copy open Critical and Important findings to the ledger.",
+      "parent": "A2",
+      "replies": [
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "partial",
+          "text": "The findings file is named and kept: .work/review/<thread>-findings.md in the reviewer's worktree. It is on disk, so a resumed session can read it. No copy to the ledger while open; the ledger takes one line per round and the final verdict."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "accept",
+          "text": "SUPPORT the orchestrator's version: one file on disk, no ledger copy."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "SUPPORT the orchestrator's version."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "partial",
+          "text": "Partial: the file dies with the reviewer's worktree, so the final report has neither per-finding round counts nor the parked Minors."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Agreed. At the final pass the reviewer's findings, with rounds and parked Minors, are committed as docs/workflow/reviews/<thread>.md in the thread's pull request."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Advocate",
+          "role": "debater",
+          "stance": "accept",
+          "text": "Accept."
+        },
+        {
+          "by": "Gemini \u00b7 gemini-4-neon",
+          "persona": "Minimalist",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Dispute: committing it into the pull request copies from a read-only worktree, leaves the thread's folders, and changes the reviewed head."
+        },
+        {
+          "by": "Grok \u00b7 grok-4.7",
+          "persona": "Breaker",
+          "role": "debater",
+          "stance": "dispute",
+          "text": "Dispute: committed at the final pass, it can list findings as open after the fix loop closed them."
+        },
+        {
+          "by": "Orchestrator",
+          "persona": "",
+          "role": "orchestrator",
+          "stance": "accept",
+          "text": "Both right. The orchestrator saves the findings file when it merges the thread, after the fix loop ends, to docs/workflow/reviews/<thread>.md on the main branch. The master and the reviewed head are not touched."
+        }
+      ],
+      "verdict": "accepted",
+      "change": "Findings file named and kept in the reviewer's worktree; the orchestrator saves it to docs/workflow/reviews/<thread>.md at merge."
     }
-  }
+  },
+  "updated": "2026-11-27 18:20"
 }

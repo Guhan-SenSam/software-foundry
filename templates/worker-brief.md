@@ -6,7 +6,6 @@
 
 - `AGENTS.md`, the always-on rules and the "worker" paragraph
 - <spec file, sections>
-- <debate outcomes that apply, by number>
 
 ## Copy the pattern from
 
@@ -28,16 +27,25 @@ Your own worktree, on branch `thread/<thread>/<key>`. Other workers are building
 
 ## Done when
 
-- <acceptance criteria from the ticket, each checkable>
+- <acceptance criteria copied from the ticket, each checkable>
 
 ## Run
 
 ```bash
 <test command>
+```
+
+## Evidence
+
+<Either "None: <reason>", or the steps below.>
+
+```bash
 <evidence capture command>
 ```
 
-Open each capture and compare it with the spec before reporting. Say in your report that you did.
+- Open each capture and compare it with the spec before reporting. Say in your report that you did.
+- If you cannot inspect images, do not guess and do not claim that you looked. Write "cannot inspect images; master must verify" in your report and list the capture paths.
+- Write `docs/evidence/<thread>/<key>-checklist.md`: one row per function checklist item with the result, where it was run (target, stand-in or test) and the capture that shows it.
 
 ## Commits and comments
 
@@ -49,4 +57,6 @@ Open each capture and compare it with the spec before reporting. Say in your rep
 
 Write `.work/<thread>/<key>-report.md`: what you built, commit ids, test output summary, evidence paths, anything you were unsure of.
 
-Reply with one status line: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT` or `BLOCKED`, then commit ids, a one-line test summary and any concerns. Do not dispatch other agents. If the brief and the spec conflict, stop and report `NEEDS_CONTEXT`.
+Report with `<worker_done command>`, starting with one status: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT` or `BLOCKED`, then commit ids, a one-line test summary and any concerns. To ask the master a question while you work, use `<ask command>`. Stay available after reporting: the master may send a fix back to you.
+
+Do not dispatch other agents. If the brief and the spec conflict, stop and report `NEEDS_CONTEXT`.
