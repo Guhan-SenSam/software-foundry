@@ -10,6 +10,7 @@ Each provider has up to three tiers. Where a provider has no mid tier, use its t
 |---|---|---|---|---|
 | Claude | `claude` | `claude-opus-5-5`, medium effort | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | Gemini | `antigravity` | `gemini-4-neon-medium` | none | `gemini-4-hydrogen-medium` |
+| Grok | `grok` | `grok-4.7` | none | `grok-4.7-build-fast` |
 
 To add a provider, add a row here or in the project's `foundry.config.md`: its name, the agent name the launcher uses, and a model id per tier. Nothing else in the skill names a provider. The config file overrides this table.
 
