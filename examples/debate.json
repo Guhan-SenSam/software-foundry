@@ -1,0 +1,160 @@
+{
+  "project": "Trailhead",
+  "run": "run_example01",
+  "updated": "2026-11-27 12:41",
+  "debate": {
+    "contracts": {
+      "C1": {
+        "by": "Gemini \u00b7 neon",
+        "kind": "risk",
+        "claim": "The sync contract assumes background sync, which Safari on iOS does not offer.",
+        "proposal": "Sync on app open and on a manual pull.",
+        "parent": "",
+        "replies": [
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "accept",
+            "text": "Agreed. Sync runs on app open and on pull; background sync becomes an enhancement where the browser has it."
+          },
+          {
+            "by": "Gemini \u00b7 neon",
+            "role": "debater",
+            "stance": "accept",
+            "text": "Accepted."
+          }
+        ],
+        "verdict": "accepted",
+        "change": "Spec 03 section 4 rewritten: sync on open and on pull."
+      },
+      "C4": {
+        "by": "Gemini \u00b7 neon",
+        "kind": "plan",
+        "claim": "The new trigger has no test for a pull that starts during an upload.",
+        "proposal": "Add it to the skeleton function checklist.",
+        "parent": "C1",
+        "replies": [
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "accept",
+            "text": "Added as checklist item 7."
+          }
+        ],
+        "verdict": "accepted",
+        "change": "Skeleton checklist gains item 7: pull during upload."
+      },
+      "C2": {
+        "by": "Gemini \u00b7 neon",
+        "kind": "complexity",
+        "claim": "A CRDT for log entries is far more than a single-user log needs.",
+        "proposal": "Last write wins per field.",
+        "parent": "",
+        "replies": [
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "partial",
+            "text": "Last write wins loses an edit made offline on a second device. Proposing last write wins per field plus an undo."
+          },
+          {
+            "by": "Gemini \u00b7 neon",
+            "role": "debater",
+            "stance": "accept",
+            "text": "Per field with an undo covers the two-device case. Accepted."
+          }
+        ],
+        "verdict": "accepted",
+        "change": "CRDT library removed. Last write wins per field, with undo."
+      },
+      "C3": {
+        "by": "Gemini \u00b7 neon",
+        "kind": "cost",
+        "claim": "Three storage layers hold the same entries: memory, IndexedDB and the service worker cache.",
+        "proposal": "IndexedDB only.",
+        "parent": "",
+        "replies": [
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "partial",
+            "text": "Memory cache dropped. The service worker cache stays, for map tiles only: tiles are too large for IndexedDB quotas on iOS."
+          },
+          {
+            "by": "Gemini \u00b7 neon",
+            "role": "debater",
+            "stance": "partial",
+            "text": "Tiles only is acceptable if the spec states a size cap."
+          },
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "accept",
+            "text": "Cap set at 200 MB with oldest-region eviction."
+          }
+        ],
+        "verdict": "partial",
+        "change": "Two layers. Tile cache capped at 200 MB."
+      }
+    },
+    "features": {
+      "F1": {
+        "by": "Gemini \u00b7 neon",
+        "kind": "ui",
+        "claim": "The trip card does not fit at 360px: four stats at 96px plus three 12px gaps need 420px.",
+        "proposal": "Two stats per row on narrow screens.",
+        "parent": "",
+        "replies": [
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "accept",
+            "text": "The sum is right. Two per row below 400px."
+          }
+        ],
+        "verdict": "accepted",
+        "change": "Trip card: 2x2 stats below 400px."
+      },
+      "F3": {
+        "by": "Gemini \u00b7 neon",
+        "kind": "complexity",
+        "claim": "The 3D terrain view is out of scale with the rest of the product.",
+        "proposal": "Drop it from the first release.",
+        "parent": "",
+        "replies": [
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "hold",
+            "text": "The user chose it in the design session (decision D7). User decisions are closed to the debate."
+          },
+          {
+            "by": "Gemini \u00b7 neon",
+            "role": "debater",
+            "stance": "dispute",
+            "text": "Then cap it: one thread, no custom shaders."
+          },
+          {
+            "by": "Claude \u00b7 orchestrator",
+            "role": "orchestrator",
+            "stance": "hold",
+            "text": "Scope is already one thread using the map library's built-in terrain. No change needed."
+          }
+        ],
+        "verdict": "held",
+        "change": "No change. 3D terrain stays, as decided by the user."
+      }
+    },
+    "plan": {
+      "P2": {
+        "by": "Gemini \u00b7 neon",
+        "kind": "plan",
+        "claim": "Threads maps and trips both edit the route model, so they are not independent.",
+        "proposal": "Move the route model into the skeleton.",
+        "parent": "",
+        "replies": [],
+        "verdict": "open"
+      }
+    }
+  }
+}
